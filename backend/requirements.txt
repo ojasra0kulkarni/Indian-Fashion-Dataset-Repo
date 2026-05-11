@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pillow
+opencv-python
+imagehash
+python-multipart
+pydantic
+aiofiles

@@ -1,0 +1,27 @@
+# Node dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python dependencies
+venv/
+__pycache__/
+*.pyc
+.env
+
+# MacOS
+.DS_Store
+
+# Datasets (do not commit large image folders!)
+data/
+dataset/
+consolidated_dataset/
+rejected_images/
+*.csv
+
+# Vite
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
