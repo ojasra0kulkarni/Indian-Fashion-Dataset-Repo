@@ -1,79 +1,59 @@
-# FashionCuration Tool
+# Indian Fashion Dataset & Classification Project
 
-A lightning-fast, keyboard-optimized web application for reviewing, curating, and cleaning large fashion image datasets for machine learning.
+Welcome to the **Indian Fashion Dataset & Classification Project**! This repository is a comprehensive ecosystem for scraping, cleaning, curating, and classifying Indian fashion items.
 
-Built with **FastAPI** (Backend) and **React + Tailwind** (Frontend).
+## 📁 Repository Structure
 
-## Features
+We have compartmentalized the project into the following key components:
 
-- **Blazing Fast Navigation**: Use keyboard shortcuts to rapidly review tens of thousands of images.
-- **Interactive Cropping**: Instant, interactive drag-and-resize crop tool that overwrites the original image.
-- **Quick Reclassification**: Move images to other classes with a single click.
-- **Ambiguity Warnings**: Define common class confusions (e.g., `kurta` vs `sherwani`) in the config to show real-time reminders.
-- **Safe Deletion**: Images are moved to a `rejected_images` folder instead of permanent deletion.
-- **Live Analytics**: Real-time progress tracking across the entire dataset.
+### 1. 🧹 `Curation_Tool/`
+A high-speed, keyboard-optimized web application (React/Vite + FastAPI) designed for rapid curation and annotation of fashion images. It allows you to swiftly review scraped images, reclassify them, and clean up the dataset.
 
-## Setup Instructions
+### 2. 🕷️ `Scrapers/`
+Contains parallelized scraping scripts to build our robust fashion dataset.
+- **`Multi_Class_Scrapers/`**: Scripts and generated scrapers to pull images for various clothing categories (e.g., sarees, kurtas, dhotis, modern wear) from e-commerce platforms.
+- **`Fabric_Scrapers/`**: Specialized scrapers targeting specific fabric types (e.g., Silk, Denim, Leather, Wool).
 
-### 1. Backend Setup (Python)
+### 3. ⚙️ `Data_Processing/`
+Utility scripts for handling the raw scraped data. Includes tools to:
+- Balance the dataset across different classes.
+- Consolidate data from multiple sources.
+- Normalize and process images.
+- Count and verify dataset distributions.
 
-Create and activate a virtual environment:
+### 4. 🧠 `Multi_Head_Classifier/`
+The core modeling directory for predicting hierarchical taxonomy of fashion items (Category -> Subcategory). Contains:
+- Inference scripts (`infer_mapping.py`).
+- Gradio applications for easy demonstration.
+- Utility tools to test models.
 
-```powershell
-cd curation_tool
-python -m venv venv
-.\venv\Scripts\activate
-```
+### 5. 🧵 `Fabric_Classifier/`
+A separate modeling pipeline focused specifically on identifying the fabric of clothing items. Contains model definitions, training scripts, and its own web interface for inference.
 
-Install backend dependencies:
+---
 
-```powershell
-pip install -r backend/requirements.txt
-```
+## 🚀 Getting Started
 
-### 2. Frontend Setup (Node.js)
+### Prerequisites
+- Python 3.9+
+- Node.js (for the Curation Tool)
+- PyTorch
 
-Install frontend dependencies:
+### Setup
 
-```powershell
-cd curation_tool
-npm install
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/ojasra0kulkarni/Indian-Fashion-Dataset-Repo.git
+   cd Indian-Fashion-Dataset-Repo
+   ```
 
-## Running the Application
+2. **Curation Tool:**
+   Navigate to `Curation_Tool/` to start the frontend and backend servers. See the README/package.json within for specific Vite and FastAPI commands.
 
-You can use the provided runner script to start both servers simultaneously:
+3. **Running Scrapers:**
+   Navigate to `Scrapers/` and run the specific category scraper. Ensure you have the required dependencies (like `selenium` or `beautifulsoup4`) installed.
 
-```powershell
-# Ensure your virtual environment is active!
-.\venv\Scripts\activate
-python run_app.py
-```
+---
 
-Alternatively, run them separately:
-
-**Terminal 1 (Backend):**
-```powershell
-cd curation_tool/backend
-uvicorn main:app --reload --port 8000
-```
-
-**Terminal 2 (Frontend):**
-```powershell
-cd curation_tool
-npm run dev
-```
-
-Open your browser to `http://localhost:5173/`.
-
-## Configuration
-
-Edit `backend/config.py` to change the `DATASET_PATH` or update the `CLASS_DESCRIPTIONS` dictionary with new fashion classes and ambiguity warnings.
-
-## Keyboard Shortcuts
-
-- `D` or `Right Arrow` : Next Image
-- `A` or `Left Arrow` : Previous Image
-- `X` or `Delete` : Reject/Delete Image
-- `C` : Open interactive Crop Tool
-- `M` : Scroll to "Move to Another Class" panel
+## 📝 Note on Large Files
+Due to GitHub's file size limits, large model weights (`*.pth`), datasets, and zip files are ignored via `.gitignore` and are not hosted directly in this repository. Ensure you place your datasets in the appropriate directories as expected by the scripts before running them.

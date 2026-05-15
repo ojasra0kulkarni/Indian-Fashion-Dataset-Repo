@@ -1,27 +1,22 @@
-# Node dependencies
-node_modules/
-dist/
-dist-ssr/
-*.local
-
-# Python dependencies
-venv/
-__pycache__/
-*.pyc
-.env
-
-# MacOS
-.DS_Store
-
-# Datasets (do not commit large image folders!)
-data/
+*.pth
+*.zip
 dataset/
+dataset_final/
 consolidated_dataset/
+img/
 rejected_images/
-*.csv
-
-# Vite
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+dataset_clean_final/
+dataset_clean_raw/
+dataset_merged_split/
+dataset_merged_split_grayscale/
+dataset_raw/
+Artificial_leather/
+Denim/
+Leather/
+Silk/
+Wool/
+__pycache__/
+node_modules/
+.env
+scraped/
+logs/

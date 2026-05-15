@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabric Classification</title>
+    <!-- Use Inter font for a modern minimalist look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Fabric AI</h1>
+            <p>Upload a textile image to identify the fabric type.</p>
+        </header>
+
+        <div class="upload-container" id="uploadArea">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="upload-content" id="uploadContent">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                <p>Drag & drop or <span class="highlight">browse</span></p>
+            </div>
+            <div class="preview-content hidden" id="previewContent">
+                <img id="imagePreview" src="" alt="Preview">
+                <button class="remove-btn" id="removeBtn">&times;</button>
+            </div>
+        </div>
+
+        <button class="analyze-btn" id="analyzeBtn" disabled>Analyze Fabric</button>
+
+        <div class="results-container hidden" id="resultsArea">
+            <div class="loading hidden" id="loadingSpinner">
+                <div class="spinner"></div>
+                <p>Analyzing threads...</p>
+            </div>
+
+            <div class="prediction hidden" id="predictionResult">
+                <h2 id="predictedClass">Denim</h2>
+                <div class="confidence-bars" id="confidenceBars">
+                    <!-- Bars injected via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
