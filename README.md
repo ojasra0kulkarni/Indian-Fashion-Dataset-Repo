@@ -1,38 +1,21 @@
 # Indian Fashion Dataset & Classification Project
 
-Welcome to the **Indian Fashion Dataset & Classification Project**! This repository is a comprehensive ecosystem for scraping, cleaning, curating, and classifying Indian fashion items.
+An ecosystem for scraping, curating, and classifying Indian fashion items — sarees, kurtas, dhotis, lehengas, and other modern/ethnic wear.
 
-## 📁 Repository Structure
+## Repository structure
 
-We have compartmentalized the project into the following key components:
+### 🧹 `Curation_Tool/`
+A keyboard-optimized web app (React/Vite + FastAPI) for rapid review and annotation of scraped images — reclassify items and clean up the dataset quickly.
 
-### 1. 🧹 `Curation_Tool/`
-A high-speed, keyboard-optimized web application (React/Vite + FastAPI) designed for rapid curation and annotation of fashion images. It allows you to swiftly review scraped images, reclassify them, and clean up the dataset.
+### 🕷️ `Scrapers/`
+Parallelized scraping scripts that build the dataset:
+- **`Multi_Class_Scrapers/`** — one scraper per clothing category (sarees, kurtas, dhotis, sherwanis, lehengas, footwear, accessories, etc.) pulling images from e-commerce platforms
+- **`Fabric_Scrapers/`** — scrapers targeting specific fabric types
 
-### 2. 🕷️ `Scrapers/`
-Contains parallelized scraping scripts to build our robust fashion dataset.
-- **`Multi_Class_Scrapers/`**: Scripts and generated scrapers to pull images for various clothing categories (e.g., sarees, kurtas, dhotis, modern wear) from e-commerce platforms.
-- **`Fabric_Scrapers/`**: Specialized scrapers targeting specific fabric types (e.g., Silk, Denim, Leather, Wool).
+### 🧵 `Fabric_Classifier/`
+A modeling pipeline for identifying fabric type from images — model definitions (`Model.py`, `Model_improved.py`), data-cleaning utilities, and a Flask web interface (`app.py`) for inference.
 
-### 3. ⚙️ `Data_Processing/`
-Utility scripts for handling the raw scraped data. Includes tools to:
-- Balance the dataset across different classes.
-- Consolidate data from multiple sources.
-- Normalize and process images.
-- Count and verify dataset distributions.
-
-### 4. 🧠 `Multi_Head_Classifier/`
-The core modeling directory for predicting hierarchical taxonomy of fashion items (Category -> Subcategory). Contains:
-- Inference scripts (`infer_mapping.py`).
-- Gradio applications for easy demonstration.
-- Utility tools to test models.
-
-### 5. 🧵 `Fabric_Classifier/`
-A separate modeling pipeline focused specifically on identifying the fabric of clothing items. Contains model definitions, training scripts, and its own web interface for inference.
-
----
-
-## 🚀 Getting Started
+## Getting started
 
 ### Prerequisites
 - Python 3.9+
@@ -41,19 +24,17 @@ A separate modeling pipeline focused specifically on identifying the fabric of c
 
 ### Setup
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ojasra0kulkarni/Indian-Fashion-Dataset-Repo.git
-   cd Indian-Fashion-Dataset-Repo
-   ```
+```bash
+git clone https://github.com/ojasra0kulkarni/Indian-Fashion-Dataset-Repo.git
+cd Indian-Fashion-Dataset-Repo
+```
 
-2. **Curation Tool:**
-   Navigate to `Curation_Tool/` to start the frontend and backend servers. See the README/package.json within for specific Vite and FastAPI commands.
+**Curation Tool** — see `Curation_Tool/` for its own Vite/FastAPI setup (`run_app.py` starts the backend).
 
-3. **Running Scrapers:**
-   Navigate to `Scrapers/` and run the specific category scraper. Ensure you have the required dependencies (like `selenium` or `beautifulsoup4`) installed.
+**Scrapers** — navigate to `Scrapers/Multi_Class_Scrapers/` or `Scrapers/Fabric_Scrapers/` and run the scraper for the category you need. Requires `selenium`/`beautifulsoup4`-style scraping dependencies.
 
----
+**Fabric Classifier** — `cd Fabric_Classifier && python app.py` to run the inference web UI, once trained model weights are in place.
 
-## 📝 Note on Large Files
-Due to GitHub's file size limits, large model weights (`*.pth`), datasets, and zip files are ignored via `.gitignore` and are not hosted directly in this repository. Ensure you place your datasets in the appropriate directories as expected by the scripts before running them.
+## Note on large files
+
+Model weights (`*.pth`), datasets, and zip archives are git-ignored and not hosted in this repository — place them in the directories the scripts expect before running.
